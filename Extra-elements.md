@@ -6,7 +6,7 @@ Exposes an [Observable](https://github.com/Reactive-Extensions/RxJS/blob/master/
 
 An rxevent can be declared using this syntax (MyRxControl.jc):
 
-```
+```xml
 <div>
   <rxevent name="updated" />
   <button localAlias="myButton">Trigger updated event!</button>
@@ -15,21 +15,23 @@ An rxevent can be declared using this syntax (MyRxControl.jc):
 
 Then, to subscribe to the event, just use its name from your code as an Observable (in this case, _updated_):
 
-```
+```javascript
 var mrxc = new MyRxControl ();
 mrxc.updated.subscribe (function () { console.log ('The event was triggered!'); });
 ```
 
 In order to wire other event to the trigger, just use event name in your script (MyRxControl.js):
 
-`myButton.click (function (ev) { updated.onNext (ev); });`
+```javascript
+myButton.click (function (ev) { updated.onNext (ev); });
+```
 
 
 ## event
 
 An event can be declared using this syntax (MyNewControl.jc):
 
-```
+```xml
 <div>
   <event name="updated" />
   <button localAlias="myButton">Trigger updated event!</button>
@@ -38,20 +40,22 @@ An event can be declared using this syntax (MyNewControl.jc):
 
 Then, to subscribe to the event, just use its name from your code (in this case, _updated_):
 
-```
+```javascript
 var mnc = new MyNewControl ();
 mnc.updated (function () { console.log ('The event was triggered!'); });
 ```
 
 In order to wire other event to the trigger, just use the _trigger_ prefix in your script (MyNewControl.js):
 
-`myButton.click (triggerUpdated);`
+```javascript
+myButton.click (triggerUpdated);
+```
 
 ## property
 
 A property can be defined for a control using the _property_ tag:
 
-```
+```xml
 <div>
   <property name="count" />
 </div>
@@ -59,18 +63,20 @@ A property can be defined for a control using the _property_ tag:
 
 Then, it can be access inside the control script using _control.name_. For example:
 
-`control.count (10);`
+```javascript
+control.count (10);
+```
 
 When a value is defined, it's saved by the function. If a value is not defined, the current value is returned:
 
-```
+```javascript
 control.count (20);
 console.log (control.count()); // Prints 20 to the console log
 ```
 
 You can access the property from an external script using it's name. For example:
 
-```
+```javascript
 var mnc = new MyNewControl ();
 mnc.count (30);
 console.log (mnc.count ()); // Prints 30 to the console log
