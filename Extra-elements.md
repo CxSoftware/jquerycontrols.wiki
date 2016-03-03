@@ -29,6 +29,8 @@ myButton.click (function (ev) { updated.onNext (ev); });
 
 ## event
 
+The event element creates an event you can subscribe to. Please note that the event element **will be deprecated** in favor of rxevent.
+
 An event can be declared using this syntax (MyNewControl.jc):
 
 ```xml
