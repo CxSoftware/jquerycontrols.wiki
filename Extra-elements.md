@@ -1,5 +1,30 @@
 The generation support these non standard DOM elements in the HTML (XML):
 
+## rxevent
+
+Exposes an [Observable](https://github.com/Reactive-Extensions/RxJS/blob/master/doc/api/core/observable.md) which you can subscribe to from external code and trigger from local code. This method is preferred over the _event_ element. When a rxevent is declared, you must include [RxJS](https://github.com/Reactive-Extensions/RxJS) as a dependency.
+
+An rxevent can be declared using this syntax (MyRxControl.jc):
+
+```
+<div>
+  <rxevent name="updated" />
+  <button localAlias="myButton">Trigger updated event!</button>
+</div>
+```
+
+Then, to subscribe to the event, just use its name from your code as an Observable (in this case, _updated_):
+
+```
+var mrxc = new MyRxControl ();
+mrxc.updated.subscribe (function () { console.log ('The event was triggered!'); });
+```
+
+In order to wire other event to the trigger, just use event name in your script (MyRxControl.js):
+
+`myButton.click (function (ev) { updated.onNext (ev); });`
+
+
 ## event
 
 An event can be declared using this syntax (MyNewControl.jc):
