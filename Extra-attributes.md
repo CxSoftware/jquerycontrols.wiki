@@ -6,7 +6,7 @@ These non standard attributes can be used as well:
 
 The alias attribute adds a property to the control object as an alias to the element. For example:
 
-```
+```xml
 <div>
   <span alias="mySpan" />
 </div>
@@ -14,11 +14,13 @@ The alias attribute adds a property to the control object as an alias to the ele
 
 Adds a property called _mySpan_ to the control object. It can be used from the control script:
 
-`control.mySpan.css ('background', 'red');`
+```javascript
+control.mySpan.css ('background', 'red');
+```
 
 It can be used from outside as well:
 
-```
+```javascript
 var mnc = new MyNewControl ();
 mnc.mySpan.css ('background', 'red');
 ```
@@ -29,7 +31,7 @@ localAlias is similar to alias, but it creates a variable that can be used only 
 
 A localAlias can be declared using the localAlias attribute:
 
-```
+```xml
 <div>
   <span localAlias="mySpan" />
 </div>
@@ -37,7 +39,9 @@ A localAlias can be declared using the localAlias attribute:
 
 It can be used from the control script:
 
-`mySpan.css ('background', 'red');`
+```javascript
+mySpan.css ('background', 'red');
+```
 
 ## visible
 
@@ -45,7 +49,7 @@ When the visible attribute has a false value, the element is hidden using jQuery
 
 In order to hide an element, just use the visible attribute and set it to false:
 
-```
+```xml
 <div>
   <span localAlias="myVisible" visible="true">This span is visible and this is the default!</span>
   <span localAlias="myHiddenSpan" visible="false">This span is hidden</span>
@@ -54,6 +58,8 @@ In order to hide an element, just use the visible attribute and set it to false:
 
 If you have a reference to the element, for example using a regular or a local alias, the element can be visible again calling the `show()` method:
 
-`myHiddenSpan.show();`
+```javascript
+myHiddenSpan.show();
+```
 
 
